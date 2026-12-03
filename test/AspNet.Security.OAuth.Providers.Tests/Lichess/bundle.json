@@ -2,11 +2,6 @@
   "$schema": "https://raw.githubusercontent.com/justeat/httpclient-interception/master/src/HttpClientInterception/Bundles/http-request-bundle-schema.json",
   "items": [
     {
-      "comment": "https://lichess.org/api#section/Authentication",
-      "uri": "https://oauth.lichess.org/oauth",
-      "method": "GET"
-    },
-    {
       "comment": "https://lichess.org/api#tag/OAuth",
       "uri": "https://lichess.org/api/token",
       "method": "POST",
