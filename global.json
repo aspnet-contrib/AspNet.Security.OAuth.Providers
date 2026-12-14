@@ -1,11 +1,11 @@
 {
   "sdk": {
-    "version": "11.0.100",
+    "version": "11.0.101",
     "allowPrerelease": true
   },
 
   "tools": {
-    "dotnet": "11.0.100"
+    "dotnet": "11.0.101"
   },
 
   "msbuild-sdks": {
