@@ -1,0 +1,41 @@
+{
+  "$schema": "https://raw.githubusercontent.com/justeat/httpclient-interception/master/src/HttpClientInterception/Bundles/http-request-bundle-schema.json",
+  "items": [
+    {
+      "uri": "https://api.epicgames.dev/epic/oauth/v2/token",
+      "method": "POST",
+      "contentFormat": "json",
+      "contentJson": {
+        "scope": "basic_profile",
+        "token_type": "bearer",
+        "access_token": "secret-access-token",
+        "refresh_token": "secret-refresh-token",
+        "expires_in": 7200,
+        "expires_at": "2020-04-30T22:34:43.549Z",
+        "refresh_expires_in": 28800,
+        "refresh_expires_at": "2020-05-01T04:34:43.549Z",
+        "account_id": "9626f441055349ce8cb7d7d5a483eaa2",
+        "client_id": "my-client-id",
+        "application_id": "my-application-id"
+      }
+    },
+    {
+      "uri": "https://api.epicgames.dev/epic/id/v2/accounts?accountId=9626f441055349ce8cb7d7d5a483eaa2",
+      "contentFormat": "json",
+      "contentJson": [
+        {
+          "accountId": "9626f441055349ce8cb7d7d5a483eaa2",
+          "displayName": "John Smith",
+          "preferredLanguage": "en",
+          "country": "SK",
+          "linkedAccounts": [
+            {
+              "identityProviderId": "xbl",
+              "displayName": "John Smith XBL"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
