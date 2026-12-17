@@ -34,7 +34,7 @@ public static class LichessAuthenticationDefaults
     /// <summary>
     /// Default value for <see cref="OAuthOptions.AuthorizationEndpoint"/>.
     /// </summary>
-    public static readonly string AuthorizationEndpoint = "https://oauth.lichess.org/oauth/authorize";
+    public static readonly string AuthorizationEndpoint = "https://lichess.org/oauth";
 
     /// <summary>
     /// Default value for <see cref="OAuthOptions.TokenEndpoint"/>.
