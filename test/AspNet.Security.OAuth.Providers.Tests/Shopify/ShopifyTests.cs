@@ -5,6 +5,7 @@
  */
 
 using System.Globalization;
+using System.Reflection;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.WebUtilities;
 
@@ -46,6 +47,50 @@ public class ShopifyTests : OAuthTests<ShopifyAuthenticationOptions>
     [InlineData("urn:shopify:plan_name", "enterprise")]
     public async Task Can_Sign_In_Using_Shopify(string claimType, string claimValue)
         => await AuthenticateUserAndAssertClaimValue(claimType, claimValue);
+
+    [Theory]
+    [InlineData("apple.other.myshopify.com")]
+    [InlineData("apple.myshopify.com.myshopify.com")]
+    public async Task Cannot_Sign_In_If_Shop_Parameter_Is_Not_A_Shop_Domain(string shop)
+    {
+        // Arrange
+        LoopbackRedirectHandler.LoopbackParameters["shop"] = shop;
+
+        using var server = CreateTestServer();
+
+        // Act
+        var exception = await Assert.ThrowsAsync<AuthenticationFailureException>(() => AuthenticateUserAsync(server));
+
+        // Assert
+        exception.InnerException.ShouldBeOfType<AuthenticationFailureException>()
+                 .Message.ShouldStartWith("shop parameter is malformed.");
+    }
+
+    [Theory]
+    [InlineData("")]
+    [InlineData("-apple")]
+    [InlineData("apple.other")]
+    [InlineData("other.local#")]
+    [InlineData("other.local/")]
+    [InlineData("other.local?")]
+    [InlineData("other.local:8443/")]
+    [InlineData("apple@other.local/")]
+    public async Task BuildChallengeUrl_Throws_If_Shop_Name_Is_Invalid(string shopName)
+    {
+        // Arrange
+        var options = new ShopifyAuthenticationOptions();
+        var properties = new ShopifyAuthenticationProperties(shopName);
+
+        // Act
+        var exception = await Assert.ThrowsAsync<TargetInvocationException>(() => BuildChallengeUriAsync(
+            options,
+            "https://my-site.local/signin-shopify",
+            (options, loggerFactory, encoder) => new ShopifyAuthenticationHandler(options, loggerFactory, encoder),
+            properties));
+
+        // Assert
+        exception.InnerException.ShouldBeOfType<AuthenticationFailureException>();
+    }
 
     [Theory]
     [InlineData(false)]
