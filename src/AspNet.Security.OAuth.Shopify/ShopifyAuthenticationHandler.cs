@@ -100,6 +100,12 @@ public partial class ShopifyAuthenticationHandler : OAuthHandler<ShopifyAuthenti
             throw new AuthenticationFailureException("Shopify provider AuthenticationProperties must contain ShopNameAuthenticationProperty.");
         }
 
+        if (!IsValidShopName(shopName))
+        {
+            Log.ShopNameInvalid(Logger);
+            throw new AuthenticationFailureException("The shop name must only contain letters, digits and hyphens, and must start with a letter or digit.");
+        }
+
         var authorizationEndpoint = string.Format(CultureInfo.InvariantCulture, Options.AuthorizationEndpoint, shopName);
 
         // Get the permission scope, which can either be set in options or overridden in AuthenticationProperties.
@@ -180,8 +186,13 @@ public partial class ShopifyAuthenticationHandler : OAuthHandler<ShopifyAuthenti
                 throw new AuthenticationFailureException("shop parameter is malformed. It should end with .myshopify.com");
             }
 
-            // Strip out the "myshopify.com" suffix
-            shopDns = shop.Split('.')[0];
+            // Strip out the ".myshopify.com" suffix
+            shopDns = shop[..^".myshopify.com".Length];
+
+            if (!IsValidShopName(shopDns))
+            {
+                throw new AuthenticationFailureException("shop parameter is malformed. It should be a shop name followed by .myshopify.com");
+            }
 
             // Verify that the shop name encoded in "state" matches the shop name we used to
             // request the token. This probably isn't necessary, but it's an easy extra verification.
@@ -218,6 +229,12 @@ public partial class ShopifyAuthenticationHandler : OAuthHandler<ShopifyAuthenti
         return OAuthTokenResponse.Success(payload);
     }
 
+    // The shop name becomes part of the host name of the Shopify endpoints, so it must be a single DNS label.
+    private static bool IsValidShopName(string? shopName)
+        => !string.IsNullOrEmpty(shopName) &&
+           char.IsAsciiLetterOrDigit(shopName[0]) &&
+           shopName.All(static (c) => char.IsAsciiLetterOrDigit(c) || c == '-');
+
     private static partial class Log
     {
         internal static async Task UserProfileErrorAsync(ILogger logger, HttpResponseMessage response, CancellationToken cancellationToken)
@@ -243,6 +260,9 @@ public partial class ShopifyAuthenticationHandler : OAuthHandler<ShopifyAuthenti
 
         [LoggerMessage(4, LogLevel.Error, "Shopify provider AuthenticationProperties must contain ShopNameAuthenticationProperty.")]
         internal static partial void ShopNameMissing(ILogger logger);
+
+        [LoggerMessage(5, LogLevel.Error, "The shop name specified in the AuthenticationProperties is not a valid Shopify shop name.")]
+        internal static partial void ShopNameInvalid(ILogger logger);
 
         [LoggerMessage(1, LogLevel.Error, "An error occurred while retrieving the user profile: the remote server returned a {Status} response with the following payload: {Headers} {Body}.")]
         private static partial void UserProfileError(
