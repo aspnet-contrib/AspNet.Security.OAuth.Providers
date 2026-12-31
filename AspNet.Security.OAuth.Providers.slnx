@@ -98,6 +98,7 @@
     <Project Path="src/AspNet.Security.OAuth.Alipay/AspNet.Security.OAuth.Alipay.csproj" />
     <Project Path="src/AspNet.Security.OAuth.Amazon/AspNet.Security.OAuth.Amazon.csproj" />
     <Project Path="src/AspNet.Security.OAuth.AmoCrm/AspNet.Security.OAuth.AmoCrm.csproj" />
+    <Project Path="src/AspNet.Security.OAuth.AnyOAuth/AspNet.Security.OAuth.AnyOAuth.csproj" />
     <Project Path="src/AspNet.Security.OAuth.Apple/AspNet.Security.OAuth.Apple.csproj" />
     <Project Path="src/AspNet.Security.OAuth.ArcGIS/AspNet.Security.OAuth.ArcGIS.csproj" />
     <Project Path="src/AspNet.Security.OAuth.Asana/AspNet.Security.OAuth.Asana.csproj" />

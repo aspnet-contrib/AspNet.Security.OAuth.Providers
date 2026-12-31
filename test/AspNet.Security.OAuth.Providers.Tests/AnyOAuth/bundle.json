@@ -1,0 +1,33 @@
+{
+  "$schema": "https://raw.githubusercontent.com/justeat/httpclient-interception/master/src/HttpClientInterception/Bundles/http-request-bundle-schema.json",
+  "items": [
+    {
+      "comment": "https://anyoauth.com/integrations/",
+      "uri": "https://api.anyoauth.com/v1/token",
+      "method": "POST",
+      "contentFormat": "json",
+      "contentJson": {
+        "access_token": "aop_abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQ",
+        "token_type": "Bearer",
+        "expires_in": 900,
+        "scope": "profile"
+      }
+    },
+    {
+      "comment": "https://anyoauth.com/integrations/",
+      "uri": "https://api.anyoauth.com/v1/profile",
+      "method": "GET",
+      "contentFormat": "json",
+      "contentJson": {
+        "subject": "usr_anyoauth_123",
+        "provider": "github",
+        "providerSubject": "12345678",
+        "name": "Marty McFly",
+        "username": "marty_mcfly",
+        "email": "marty@hillvalley.com",
+        "emailVerified": true,
+        "avatarUrl": "https://cdn.anyoauth.com/avatars/marty.png"
+      }
+    }
+  ]
+}
